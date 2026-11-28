@@ -34,9 +34,9 @@ public class Config_Tuning {
     @Config
     public static class Shooter_Pollen { // Yellow_ball
         public static double kd = 0;
-        public static double kf = 0.0003731343;
+        public static double kf = 0.0003731343; // 3731343
         public static double ki = 0;
-        public static double kp = 0.016;
+        public static double kp = 0.016; // 0.016
     }
     @Config
     public static class Shooter_Nectar { // Color_ball
@@ -53,10 +53,10 @@ public class Config_Tuning {
     }
     @Config
     public static class Intake {
-        public static double Intake_Boost = 0.7;
+        public static double Intake_Boost = 0.45;
         public static double Intake_In = 1;
         public static double Intake_Out = -0.8;
-        public static double Intake_Shoot = 0.45;
+        public static double Intake_Shoot = 0.35;
     }
     @Config
     public static class FSM_Closer {

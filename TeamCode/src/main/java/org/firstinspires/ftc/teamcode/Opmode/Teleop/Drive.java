@@ -103,6 +103,7 @@ public class Drive extends OpMode {
     double Delay_Macro,previous_time_delay;
     double offset_lock_garden = 0; // red
     double offset_lock_human = 0; // red
+    double offset_speed_pollen = 0;
 
     double[] dis ;
 
@@ -328,7 +329,7 @@ public class Drive extends OpMode {
 
         // SPEED_SHOOT
         if (gamepad2.right_bumper && check_bumperR2){
-            Config_Tuning.FSM_Shooter.mid_pollen += 5;
+            offset_speed_pollen += 5;
             check_bumperR2 = false;}
         else if(!gamepad2.right_bumper) {
             check_bumperR2 = true;}
@@ -338,7 +339,7 @@ public class Drive extends OpMode {
         else if(!gamepad2.left_bumper)  {
             check_bumperL2 = true;}
         if (gamepad2.right_trigger > 0 && check_triggerR2) {
-            Config_Tuning.FSM_Shooter.mid_pollen -= 5;
+            offset_speed_pollen -= 5;
             check_triggerR2 = false;}
         else if(gamepad2.right_trigger <= 0 ) {
             check_triggerR2 = true;}
@@ -396,7 +397,7 @@ public class Drive extends OpMode {
         } else if (!gamepad2.ps){check_ps2 = true;}
 
         debugging();
-        FSM_shooter_pollen.update_state(dis);
+        FSM_shooter_pollen.update_state(dis,offset_speed_pollen);
         FSM_shooter_nectar.update_state();
         FSM_intake.update_state(offset_intake);
         FSM_closer_pollen.update_state();

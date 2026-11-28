@@ -21,7 +21,7 @@ public class PID_Shooter {
         double kp = Config_Tuning.Shooter_Pollen.kp;
         double ki = Config_Tuning.Shooter_Pollen.ki ;
         double kd = Config_Tuning.Shooter_Pollen.kd ;
-        double kf = Config_Tuning.Shooter_Pollen.kf ;// start power
+        double kf = Config_Tuning.Shooter_Pollen.kf ;
         ////////////////////////////////////////////////////
         delta_time = time.seconds() - previous_time;
         error = target_velo - current_velo;
@@ -37,7 +37,7 @@ public class PID_Shooter {
         double kp = Config_Tuning.Shooter_Nectar.kp;
         double ki = Config_Tuning.Shooter_Nectar.ki ;
         double kd = Config_Tuning.Shooter_Nectar.kd ;
-        double kf = Config_Tuning.Shooter_Nectar.kf ;// start power
+        double kf = Config_Tuning.Shooter_Nectar.kf ;
         ////////////////////////////////////////////////////
         delta_time = time.seconds() - previous_time;
         error = target_velo - current_velo;
