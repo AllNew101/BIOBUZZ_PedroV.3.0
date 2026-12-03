@@ -62,18 +62,17 @@ public class Drive extends OpMode {
     Servo flower2;
     Servo RGB;
 
-
-
     public static int debug_key = 0;
     public static double offset_garden = 0;
     public static double offset_human = 0;
-
 
     boolean check_cross = true;
     boolean check_intake_in = false;
     boolean check_circle = true;
     boolean check_intake_out = false;
     boolean check_intake_shoot = false;
+    boolean check_circle2 = true;
+    boolean check_Target_Manual = true;
     boolean check_triggerR = true;
     boolean check_closer_pollen = false;
     boolean check_bumperR = true;
@@ -82,7 +81,6 @@ public class Drive extends OpMode {
     boolean check_shooter_nectar = false;
     boolean check_dpadL2 = true;
     boolean check_dpadR2 = true;
-    int state_turret_manual = 2;
     boolean check_square = true;
     boolean check_turret = false;
     boolean check_bumperR2 = true;
@@ -98,6 +96,8 @@ public class Drive extends OpMode {
     boolean check_Turret_Red = true;
     boolean check_ps2 = true;
     boolean check_triangle = true;
+    boolean check_bumperL = true;
+
     boolean lock = false;
     boolean check_delay_lock = true;
     double Delay_Macro,previous_time_delay;
@@ -171,6 +171,12 @@ public class Drive extends OpMode {
                 check_shooter_nectar = true;
                 check_turret = true;
                 break;
+            case End_Red_3Tips:
+                follower.setPose(Auto_End_Pose.End_Auto_Red_3Tips);
+                check_Turret_Red = true;
+                check_shooter_pollen = true;
+                check_shooter_nectar = true;
+                check_turret = true;
             case End_Red_Allies:
                 follower.setPose(Auto_End_Pose.End_Auto_Red_Allies);
                 check_Turret_Red = true;
@@ -185,6 +191,13 @@ public class Drive extends OpMode {
                 check_shooter_nectar = true;
                 check_turret = true;
                 break;
+            case End_Blue_3Tips:
+                follower.setPose(Auto_End_Pose.End_Auto_Blue_3Tips);
+                check_Turret_Red = false;
+                check_shooter_pollen = true;
+                check_shooter_nectar = true;
+                check_turret = true;
+                break;
             case End_Blue_Allies:
                 follower.setPose(Auto_End_Pose.End_Auto_Blue_Allies);
                 check_Turret_Red = false;
@@ -194,6 +207,7 @@ public class Drive extends OpMode {
                 break;
         }
         follower.update();
+        Auto_End_Pose.Start_Pose = Auto_End_Pose.Start_pose.Default;
     }
 
     @Override
@@ -222,13 +236,14 @@ public class Drive extends OpMode {
         else if (!gamepad1.triangle) {check_triangle = true;}
 
         if (lock){
+            double offset_lock;
             if (follower.pose().y() <= -72) {
-                Locking = hold(follower, new Pose(follower.pose().x(),follower.pose().y(),follower.pose().heading() + Math.toRadians(dis[3] - offset_lock_human)));}
+                offset_lock = offset_lock_human;}
             else {
-                Locking = hold(follower, new Pose(follower.pose().x(),follower.pose().y(),follower.pose().heading() + Math.toRadians(dis[3] - offset_lock_garden)));}
+                offset_lock = offset_lock_garden;}
+            Locking = hold(follower, new Pose(follower.pose().x(),follower.pose().y(),follower.pose().heading() + Math.toRadians(dis[3] - offset_lock)));
             Scheduler.schedule(Locking);
-            if ((follower.pose().heading() + Math.toRadians(-2) <= follower.pose().heading() + Math.toRadians(dis[3] - offset_lock_garden) && follower.pose().heading() + Math.toRadians(2) >= follower.pose().heading() + Math.toRadians(dis[3] - offset_lock_garden) )
-                || (follower.pose().heading() + Math.toRadians(-2) <= follower.pose().heading() + Math.toRadians(dis[3] - offset_lock_human) && follower.pose().heading() + Math.toRadians(2) >= follower.pose().heading() + Math.toRadians(dis[3] - offset_lock_human) ) ) {
+            if (Math.abs(dis[3] - offset_lock) <= 2) {
                 if (check_delay_lock){
                     Delay_Macro = time.milliseconds() - previous_time_delay;
                     if (Delay_Macro >= 250){
@@ -311,11 +326,14 @@ public class Drive extends OpMode {
             check_bumperR = false;
         } else if (!gamepad1.rightBumperWasPressed()) {
             check_bumperR = true;}
-        if (check_shooter_pollen){
-            FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Mid);}
-        else {
-            FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Stop);
-        }
+        if (gamepad2.circleWasPressed() && check_circle2){
+            check_Target_Manual = !check_Target_Manual;
+            check_circle2 = false;
+        } else if (!gamepad2.circleWasPressed()) {
+            check_circle2 = true;}
+        if (check_Target_Manual){FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Manual_Target);}
+        else if (check_shooter_pollen){FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Auto_Target);}
+        else {FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Stop);}
         // NECTAR
         if (gamepad2.triangleWasPressed() && check_triangle2){
             check_shooter_nectar = !check_shooter_nectar;
@@ -396,6 +414,14 @@ public class Drive extends OpMode {
             check_ps2 = false;
         } else if (!gamepad2.ps){check_ps2 = true;}
 
+        // Reset_Pose
+
+        if(gamepad1.left_bumper && check_bumperL) {
+            if (check_Turret_Red){follower.setPose(new Pose(8,-110,0));}
+            else {follower.setPose(new Pose(136,-34,180));}
+            check_bumperL = false;}
+        else if (!gamepad1.left_bumper){check_bumperL = true;}
+
         debugging();
         FSM_shooter_pollen.update_state(dis,offset_speed_pollen);
         FSM_shooter_nectar.update_state();
@@ -429,6 +455,7 @@ public class Drive extends OpMode {
                 telemetryX.addData("offset_garden",offset_garden,TelemetryX.Target.BOTH);
                 telemetryX.addData("Intake_shoot",offset_intake + Config_Tuning.Intake.Intake_Shoot, TelemetryX.Target.BOTH);
                 telemetryX.addData("Check-Red",check_Turret_Red, TelemetryX.Target.BOTH);
+                telemetryX.addData("Target_Manual",check_Target_Manual, TelemetryX.Target.BOTH);
         }
     }
 }

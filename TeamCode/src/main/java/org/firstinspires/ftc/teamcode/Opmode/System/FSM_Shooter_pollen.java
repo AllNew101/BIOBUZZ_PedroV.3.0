@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.Opmode.Config_Tuning;
 
 public class FSM_Shooter_pollen {
 
-    public enum Current_State{Mid,Stop}
+    public enum Current_State{Auto_Target,Manual_Target,Stop}
 
     PID_Shooter PID;
     Current_State current_state;
@@ -47,9 +47,15 @@ public class FSM_Shooter_pollen {
     public void update_state (double[] Dis, double offset_speed){
         mid_pollen = Config_Tuning.FSM_Shooter.mid_pollen; // auto
         switch (current_state){
-            case Mid:
+            case Auto_Target:
 //                target_velo_pollen = mid_pollen + offset_speed;
                 target_velo_pollen = interpolation.calculate(Dis[0] , offset_speed);
+                //// POLLEN ////
+                power_pid_pollen = PID.PIDF_Pollen(target_velo_pollen , shooter2.getVelocity(),battery.getVoltage());
+                shooter2.setPower(power_pid_pollen);
+                break;
+            case Manual_Target:
+                target_velo_pollen = mid_pollen + offset_speed;
                 //// POLLEN ////
                 power_pid_pollen = PID.PIDF_Pollen(target_velo_pollen , shooter2.getVelocity(),battery.getVoltage());
                 shooter2.setPower(power_pid_pollen);

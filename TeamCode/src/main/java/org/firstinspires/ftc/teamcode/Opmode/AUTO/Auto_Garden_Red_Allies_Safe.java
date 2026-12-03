@@ -99,7 +99,7 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
     private Path ScoreTo_Park(){return Paths.curve(scorePose5, Park_ControlPoint, Park_ControlPoint2, Park).linear(scorePose5,Park);}
 
 
-    Command Shooter_Pollen_ON = instant(() -> FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Mid));
+    Command Shooter_Pollen_ON = instant(() -> FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Auto_Target));
     Command Shooter_Nectar_ON = instant(() -> FSM_shooter_nectar.command(FSM_Shooter_nectar.Current_State.Mid));
     Command Intake_In = instant(() -> FSM_intake.command(FSM_Intake.Current_State.In));
     Command Intake_Shoot = instant(() -> FSM_intake.command(FSM_Intake.Current_State.shoot));
@@ -133,6 +133,7 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
                 waitMs(600),
+
                 follow(follower, ScoreToFlower_Turn()).with(Close_pollen),
                 Flower_ON,
                 waitMs(1200),
@@ -146,7 +147,7 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
                 waitMs(600),
 
                 follow(follower, ScoreToAllies()).with(Close_pollen),
-                waitMs(600),
+                waitMs(400),
                 follow(follower, AlliesToScore()),
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
@@ -158,7 +159,7 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
                 follow(follower, Flower2ToScore()).with(Power_shoot_3).with(Offset_2).with(Garden_Goal),// Don't Forget!!!
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
-                waitMs(600).with(Flower_OFF),
+                waitMs(800).with(Flower_OFF),
                 follow(follower, ScoreTo_Park()).with(Close_pollen)
         );
     }

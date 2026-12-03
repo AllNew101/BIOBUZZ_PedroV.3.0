@@ -74,7 +74,7 @@ public class Auto_Human_Red_Allies extends OpMode {
     private Path ScoreTo_Park(){return Paths.line(scorePose2,Park).linear(scorePose2,Park);}
 
 
-    Command Shooter_Pollen_ON = instant(() -> FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Mid));
+    Command Shooter_Pollen_ON = instant(() -> FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Auto_Target));
     Command Intake_In = instant(() -> FSM_intake.command(FSM_Intake.Current_State.In)); // 0.8
     Command Intake_Shoot = instant(() -> FSM_intake.command(FSM_Intake.Current_State.shoot)); // 0.5
     Command Intake_Boost = instant(() -> FSM_intake.command(FSM_Intake.Current_State.Boost)); // 0.5
@@ -88,7 +88,7 @@ public class Auto_Human_Red_Allies extends OpMode {
     Command Power_shoot_1 = instant(() -> Config_Tuning.FSM_Shooter.mid_pollen = 1045);
     Command Power_shoot_2 = instant(() -> Config_Tuning.FSM_Shooter.mid_pollen = 1030);
     Command Power_shoot_3 = instant(() -> Config_Tuning.FSM_Shooter.mid_pollen = 1040);
-    Command Offset_1 = instant(() -> offset = -4);
+    Command Offset_1 = instant(() -> offset = -6);
     Command Offset_2 = instant(() -> offset = -6);
     Command Garden_Goal = instant(() -> Goal = Distance.Goal.Red_Garden_Blue_Human); // Red
     Command Human_Goal = instant(() -> Goal = Distance.Goal.Red_Human_Blue_Garden); // Red
@@ -96,22 +96,22 @@ public class Auto_Human_Red_Allies extends OpMode {
     private Command AUTO() {
         return sequential(
                 parallel(Turret_ON,Power_shoot_1,Shooter_Pollen_ON,Close_pollen,Human_Goal),
-                follow(follower, startToScore()).with(Intake_Shoot),
+                follow(follower, startToScore()).with(Intake_Boost),
                 waitMs(6000), // Delay_Wait_Allies
                 Shoot_pollen,
-                waitMs(800),
+                waitMs(600),
                 parallel(Close_pollen,Intake_In),
-                follow(follower, ScoreToFlower_Turn()).with(Close_pollen),
+                follow(follower, ScoreToFlower_Turn()).with(Close_pollen).with(Offset_1),
                 Flower_ON,
                 waitMs(1200),
                 race(follow(follower, ScoreToFlower_Keep()),waitMs(1000)),
-                waitMs(1000),
+                waitMs(600),
                 follow(follower, FlowerToScore_Backward()),
                 waitMs(600),
                 follow(follower, FlowerToScore()),
-                waitMs(200).with(Intake_Shoot).with(Flower_OFF),
+                waitMs(400).with(Intake_Boost).with(Flower_OFF),
                 Shoot_pollen,
-                waitMs(1000),
+                waitMs(600),
                 follow(follower, ScoreTo_Park()).with(Close_pollen)
         );
     }
