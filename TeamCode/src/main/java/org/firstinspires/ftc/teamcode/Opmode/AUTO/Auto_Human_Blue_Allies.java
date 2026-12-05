@@ -32,7 +32,7 @@ import org.firstinspires.ftc.teamcode.Opmode.System.FSM_Turret;
 import org.firstinspires.ftc.teamcode.Opmode.System.TelemetryX;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous
+//@Autonomous
 public class Auto_Human_Blue_Allies extends OpMode {
     Follower follower;
     PoseFactory poseFactory = PoseFactory.degrees();

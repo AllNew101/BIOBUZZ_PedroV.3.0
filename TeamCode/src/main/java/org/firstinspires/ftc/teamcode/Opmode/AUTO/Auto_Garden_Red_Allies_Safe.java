@@ -146,7 +146,7 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
                 Shoot_pollen,
                 waitMs(600),
 
-                follow(follower, ScoreToAllies()).with(Close_pollen),
+                race(follow(follower, ScoreToAllies()),waitMs(1000)).with(Close_pollen),
                 waitMs(400),
                 follow(follower, AlliesToScore()),
                 waitMs(300).with(Intake_Boost),

@@ -33,7 +33,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.Opmode.System.FSM_Shooter_pollen;
 import org.firstinspires.ftc.teamcode.Opmode.System.FSM_Closer_pollen;
 
-@Autonomous
+//@Autonomous
 public class Auto_Human_Red_Allies extends OpMode {
     Follower follower;
     PoseFactory poseFactory = PoseFactory.degrees();
