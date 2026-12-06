@@ -74,13 +74,13 @@ public class Auto_Garden_Blue extends OpMode {
     private final Pose Flower2_Turn = poseFactory.of(118, -50, 0);
     private final Pose Flower2_Keep = poseFactory.of(130, -50, 0);
     // Tips 2
-//    private final Pose scorePose4 = poseFactory.of(98, -128, 90);
-//    private final Pose Park = poseFactory.of(134, -120, 90);
+    private final Pose scorePose4 = poseFactory.of(98, -128, 90);
+    private final Pose Park = poseFactory.of(134, -120, 90);
     // Tips 2.5
-    private final Pose scorePose4 = poseFactory.of(96, -16, 270);
-    private final Pose Park_ControlPoint = poseFactory.of(127, -30, 0);
-    private final Pose Park_ControlPoint2 = poseFactory.of(135, -71, 0);
-    private final Pose Park = poseFactory.of(134, -92, 270);
+//    private final Pose scorePose4 = poseFactory.of(96, -16, 270);
+//    private final Pose Park_ControlPoint = poseFactory.of(127, -30, 0);
+//    private final Pose Park_ControlPoint2 = poseFactory.of(135, -71, 0);
+//    private final Pose Park = poseFactory.of(134, -92, 270);
 
     // Path methods
     private Path startToScore() {return line(startPose, scorePose).linear(startPose, scorePose);}
@@ -93,8 +93,8 @@ public class Auto_Garden_Blue extends OpMode {
     private Path ScoreToFlower2_Turn(){return Paths.curve(scorePose3, Flower2_Turn_ControlPoint, Flower2_Turn_ControlPoint2, Flower2_Turn).linear(scorePose3,Flower2_Turn);}
     private Path ScoreToFlower2_Keep() {return Paths.line(Flower2_Turn, Flower2_Keep).linear(Flower2_Turn, Flower2_Keep);}
     private Path Flower2ToScore() {return Paths.line(Flower2_Keep,scorePose4).linear(Flower2_Keep,scorePose4);}
-//    private Path ScoreTo_Park(){return Paths.line(scorePose4,Park).linear(scorePose4,Park);}
-    private Path ScoreTo_Park(){return Paths.curve(scorePose4, Park_ControlPoint, Park_ControlPoint2, Park).linear(scorePose4,Park);}
+    private Path ScoreTo_Park(){return Paths.line(scorePose4,Park).linear(scorePose4,Park);}
+//    private Path ScoreTo_Park(){return Paths.curve(scorePose4, Park_ControlPoint, Park_ControlPoint2, Park).linear(scorePose4,Park);}
 
 
     Command Shooter_Pollen_ON = instant(() -> FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Auto_Target));
@@ -126,7 +126,7 @@ public class Auto_Garden_Blue extends OpMode {
                 waitMs(600),
                 parallel(Close_pollen,Intake_In),
                 race(follow(follower, Garden()),waitMs(1000)),
-                waitMs(600),
+                waitMs(1000),
                 follow(follower, GardenToScore()).with(Power_shoot_2).with(Human_Goal).with(Offset_1),
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,

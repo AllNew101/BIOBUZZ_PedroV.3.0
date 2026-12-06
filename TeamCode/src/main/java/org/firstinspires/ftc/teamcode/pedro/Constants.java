@@ -17,6 +17,7 @@
     import com.qualcomm.robotcore.hardware.HardwareMap;
 
     import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+    import org.firstinspires.ftc.teamcode.Opmode.Config_Tuning;
     import org.firstinspires.ftc.teamcode.pedro.procedures.ForesightTuner;
 
     public class Constants {
@@ -63,6 +64,7 @@
                     c.maxAchievableStrafeVelocity.set(45.45570069620577);
                     c.naturalForwardDeceleration.set(32.013420197683516);
                     c.naturalStrafeDeceleration.set(68.56519861945542);
+                    c.maxPathSpeed.set(Config_Tuning.Drive.Max_speed);
                 }
         );
 

@@ -65,4 +65,8 @@ public class Config_Tuning {
         public static double open_nectar = 0.65;
         public static double open_pollen = 0.7;
     }
+    @Config
+    public static class Drive {
+        public static double Max_speed = 1.0;
+    }
 }

@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Opmode.Teleop;
 
-
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -206,6 +205,7 @@ public class Drive extends OpMode {
                 check_turret = true;
                 break;
         }
+        Config_Tuning.Drive.Max_speed = 1.0;
         follower.update();
         Auto_End_Pose.Start_Pose = Auto_End_Pose.Start_pose.Default;
     }
@@ -331,7 +331,7 @@ public class Drive extends OpMode {
             check_circle2 = false;
         } else if (!gamepad2.circleWasPressed()) {
             check_circle2 = true;}
-        if (check_Target_Manual){FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Manual_Target);}
+        if (check_Target_Manual && check_shooter_pollen){FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Manual_Target);}
         else if (check_shooter_pollen){FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Auto_Target);}
         else {FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Stop);}
         // NECTAR

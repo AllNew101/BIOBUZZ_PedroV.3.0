@@ -116,8 +116,11 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
     Command Power_shoot_3 = instant(() -> Config_Tuning.FSM_Shooter.mid_pollen = 1035); // 4
     Command Offset_1 = instant(() -> offset = -6);
     Command Offset_2 = instant(() -> offset = 2 );
+    Command Drive_Slow = instant(() -> Config_Tuning.Drive.Max_speed = 0.5);
+    Command Drive_Max = instant(() -> Config_Tuning.Drive.Max_speed = 1);
     Command Garden_Goal = instant(() -> Goal = Distance.Goal.Red_Garden_Blue_Human); // Red
     Command Human_Goal = instant(() -> Goal = Distance.Goal.Red_Human_Blue_Garden); // Red
+
 
     private Command AUTO() {
         return sequential(
@@ -128,7 +131,7 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
                 waitMs(600),
                 parallel(Close_pollen,Intake_In),
                 race(follow(follower, Garden()),waitMs(1000)),
-                waitMs(800),
+                waitMs(1000),
                 follow(follower, GardenToScore()).with(Power_shoot_2).with(Human_Goal).with(Offset_1),
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
@@ -147,16 +150,16 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
                 waitMs(600),
 
                 race(follow(follower, ScoreToAllies()),waitMs(1000)).with(Close_pollen),
-                waitMs(400),
+                waitMs(600),
                 follow(follower, AlliesToScore()),
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
                 waitMs(600),
 
                 follow(follower, ScoreToFlower2_Turn()).with(Close_pollen).with(Flower_ON),
-                race( follow(follower, ScoreToFlower2_Keep()),waitMs(1000)),
+                race(follow(follower, ScoreToAllies()),waitMs(1600)).with(Close_pollen).with(Drive_Slow),
                 waitMs(600),
-                follow(follower, Flower2ToScore()).with(Power_shoot_3).with(Offset_2).with(Garden_Goal),// Don't Forget!!!
+                follow(follower, AlliesToScore()).with(Power_shoot_3).with(Offset_2).with(Garden_Goal).with(Drive_Max),// Don't Forget!!!
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
                 waitMs(800).with(Flower_OFF),
