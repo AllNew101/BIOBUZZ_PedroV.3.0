@@ -176,6 +176,7 @@ public class Drive extends OpMode {
                 check_shooter_pollen = true;
                 check_shooter_nectar = true;
                 check_turret = true;
+                break;
             case End_Red_Allies:
                 follower.setPose(Auto_End_Pose.End_Auto_Red_Allies);
                 check_Turret_Red = true;

@@ -75,7 +75,7 @@ public class Auto_Garden_Blue extends OpMode {
     private final Pose Flower2_Keep = poseFactory.of(130, -50, 0);
     // Tips 2
     private final Pose scorePose4 = poseFactory.of(98, -128, 90);
-    private final Pose Park = poseFactory.of(134, -120, 90);
+    private final Pose Park = poseFactory.of(134, -94, 90);
     // Tips 2.5
 //    private final Pose scorePose4 = poseFactory.of(96, -16, 270);
 //    private final Pose Park_ControlPoint = poseFactory.of(127, -30, 0);
@@ -147,7 +147,7 @@ public class Auto_Garden_Blue extends OpMode {
                 follow(follower, ScoreToFlower2_Turn()).with(Close_pollen).with(Flower_ON),
                 race( follow(follower, ScoreToFlower2_Keep()),waitMs(1000)),
                 waitMs(600),
-                follow(follower, Flower2ToScore()).with(Power_shoot_3).with(Offset_2).with(Garden_Goal), // Don't Forget!!!
+                follow(follower, Flower2ToScore()).with(Power_shoot_3).with(Offset_1).with(Human_Goal), // Don't Forget!!!
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
                 waitMs(600).with(Flower_OFF),

@@ -131,7 +131,7 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
                 waitMs(600),
                 parallel(Close_pollen,Intake_In),
                 race(follow(follower, Garden()),waitMs(1000)),
-                waitMs(1000),
+                waitMs(800),
                 follow(follower, GardenToScore()).with(Power_shoot_2).with(Human_Goal).with(Offset_1),
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
@@ -157,9 +157,9 @@ public class Auto_Garden_Red_Allies_Safe extends OpMode {
                 waitMs(600),
 
                 follow(follower, ScoreToFlower2_Turn()).with(Close_pollen).with(Flower_ON),
-                race(follow(follower, ScoreToAllies()),waitMs(1600)).with(Close_pollen).with(Drive_Slow),
+                race( follow(follower, ScoreToFlower2_Keep()),waitMs(1000)),
                 waitMs(600),
-                follow(follower, AlliesToScore()).with(Power_shoot_3).with(Offset_2).with(Garden_Goal).with(Drive_Max),// Don't Forget!!!
+                follow(follower, Flower2ToScore()).with(Power_shoot_3).with(Offset_2).with(Garden_Goal), // Don't Forget!!!
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
                 waitMs(800).with(Flower_OFF),

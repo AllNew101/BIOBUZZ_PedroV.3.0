@@ -36,14 +36,14 @@ public class Config_Tuning {
         public static double kd = 0;
         public static double kf = 0.0003731343; // 3731343
         public static double ki = 0;
-        public static double kp = 0.016; // 0.016
+        public static double kp = 0.0175; // 0.016
     }
     @Config
     public static class Shooter_Nectar { // Color_ball
         public static double kd = 0;
         public static double kf = 0.0003496503;
         public static double ki = 0;
-        public static double kp = 0.013;
+        public static double kp = 0.0095;
     }
     @Config
     public static class FSM_Shooter {

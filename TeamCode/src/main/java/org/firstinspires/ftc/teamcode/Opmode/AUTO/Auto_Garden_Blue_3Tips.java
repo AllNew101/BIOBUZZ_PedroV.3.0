@@ -68,8 +68,8 @@ public class Auto_Garden_Blue_3Tips extends OpMode {
     private final Pose scorePose3_Backward = poseFactory.of(96, -118, 270);
     private final Pose scorePose3 = poseFactory.of(98, -128, 90);
 
-    private final Pose Keep_Allies_ControlPoint = poseFactory.of(110, -134, 270);
-    private final Pose Keep_Allies_ControlPoint2 = poseFactory.of(100, -134, 270);
+    private final Pose Keep_Allies_ControlPoint = poseFactory.of(112, -118, 270);
+    private final Pose Keep_Allies_ControlPoint2 = poseFactory.of(106, -70, 270);
     private final Pose Keep_Allies_Turn = poseFactory.of(120, -72, 0);
     private final Pose Keep_Allies_Keep = poseFactory.of(135, -72, 0);
     private final Pose scorePose4 = poseFactory.of(96, -16, 270);
@@ -149,7 +149,7 @@ public class Auto_Garden_Blue_3Tips extends OpMode {
 
                 follow(follower, ScoreToAllies_Turn()),
                 race(follow(follower, ScoreToAllies_Keep()),waitMs(800)).with(Close_pollen).with(Drive_Slow),
-                waitMs(600),
+                waitMs(400),
                 follow(follower, AlliesToScore()).with(Power_shoot_3).with(Offset_2).with(Garden_Goal).with(Drive_Max),// Don't Forget!!!
                 waitMs(300).with(Intake_Boost),
                 Shoot_pollen,
