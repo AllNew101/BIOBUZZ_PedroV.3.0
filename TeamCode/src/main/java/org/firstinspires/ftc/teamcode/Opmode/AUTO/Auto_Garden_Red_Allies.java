@@ -32,7 +32,7 @@ import org.firstinspires.ftc.teamcode.Opmode.System.FSM_Turret;
 import org.firstinspires.ftc.teamcode.Opmode.System.TelemetryX;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-//@Autonomous
+@Autonomous
 public class Auto_Garden_Red_Allies extends OpMode {
     Follower follower;
     PoseFactory poseFactory = PoseFactory.degrees();
@@ -59,8 +59,8 @@ public class Auto_Garden_Red_Allies extends OpMode {
     private final Pose GardenPose_ControlPoint = poseFactory.of(54, -136, 0);
     private final Pose GardenPose = poseFactory.of(9, -135, 180);
 
-    private final Pose scorePose2_ControlPoint = poseFactory.of(54, -136, 0);
-    private final Pose scorePose2 = poseFactory.of(48, -128, 270);
+    private final Pose scorePose2_ControlPoint = poseFactory.of(23, -123, 0);
+    private final Pose scorePose2 = poseFactory.of(48, -128, 90);
 
     private final Pose Flower_Turn = poseFactory.of(26, -94, 180);
     private final Pose Flower_Keep = poseFactory.of(14, -94, 180);
@@ -73,14 +73,11 @@ public class Auto_Garden_Red_Allies extends OpMode {
     // Path methods
     private Path startToScore() {return line(startPose, scorePose).linear(startPose, scorePose);}
     private Path Garden(){return Paths.curve(scorePose, GardenPose_ControlPoint, GardenPose).constant(GardenPose);}
-    private Path GardenToScore(){return Paths.curve(GardenPose, scorePose2_ControlPoint, scorePose2).linear(GardenPose,scorePose2);}
+    private Path GardenToScore(){return Paths.curve(GardenPose,scorePose2_ControlPoint, scorePose2).linear(GardenPose,scorePose2);}
     private Path ScoreToFlower_Turn() {return Paths.line(scorePose2, Flower_Turn).constant(Flower_Turn);}
     private Path ScoreToFlower_Keep() {return Paths.line(Flower_Turn, Flower_Keep).linear(Flower_Turn, Flower_Keep);}
     private Path FlowerToScore() {return Paths.line(Flower_Keep,scorePose3).linear(Flower_Keep,scorePose3);}
     private Path ScoreTo_Park(){return Paths.curve(scorePose3, Park_ControlPoint, Park_ControlPoint2, Park).linear(scorePose3,Park);}
-
-
-
 
     Command Shooter_Pollen_ON = instant(() -> FSM_shooter_pollen.command(FSM_Shooter_pollen.Current_State.Auto_Target));
     Command Shooter_Nectar_ON = instant(() -> FSM_shooter_nectar.command(FSM_Shooter_nectar.Current_State.Mid));
@@ -94,7 +91,7 @@ public class Auto_Garden_Red_Allies extends OpMode {
     Command Turret_OFF = instant(() -> FSM_turret.command(FSM_Turret.Current_State.M0));
     Command Flower_ON = instant(() -> flower2.setPosition(1));
     Command Flower_OFF = instant(() -> flower2.setPosition(0.25));
-    Command Power_shoot_1 = instant(() -> Config_Tuning.FSM_Shooter.mid_pollen = 1035); // 1
+    Command Power_shoot_1 = instant(() -> Config_Tuning.FSM_Shooter.mid_pollen = 1030); // 1
     Command Power_shoot_2 = instant(() -> Config_Tuning.FSM_Shooter.mid_pollen = 1030); // 2,3
     Command Power_shoot_3 = instant(() -> Config_Tuning.FSM_Shooter.mid_pollen = 1035); // 4
     Command Offset_1 = instant(() -> offset = -6);
@@ -106,14 +103,14 @@ public class Auto_Garden_Red_Allies extends OpMode {
         return sequential(
                 parallel(Turret_ON,Power_shoot_1,Shooter_Pollen_ON,Close_pollen,Garden_Goal,Shoot_nectar,Shooter_Nectar_ON),
                 follow(follower, startToScore()),
-                waitMs(1500).with(Intake_Boost),
+                waitMs(1500).with(Intake_Shoot),
                 Shoot_pollen,
                 waitMs(600),
                 parallel(Close_pollen,Intake_In),
                 race(follow(follower, Garden()),waitMs(1000)),
-                waitMs(600),
+                waitMs(1000),
                 follow(follower, GardenToScore()).with(Power_shoot_2).with(Offset_2),
-                waitMs(6000).with(Intake_Boost), // Delay
+                waitMs(11500).with(Intake_Shoot), // Delay
                 Shoot_pollen,
                 waitMs(600),
 
@@ -121,7 +118,7 @@ public class Auto_Garden_Red_Allies extends OpMode {
                 race(follow(follower, ScoreToFlower_Keep()),waitMs(1000)),
                 waitMs(600),
                 follow(follower, FlowerToScore()),
-                waitMs(400).with(Intake_Boost).with(Flower_OFF),
+                waitMs(400).with(Intake_Shoot).with(Flower_OFF),
                 Shoot_pollen,
                 waitMs(600),
 
